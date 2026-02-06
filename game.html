@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Marketing Simulator - Career Simulator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="game-page">
+    <!-- Game Header -->
+    <header class="game-header">
+        <div class="game-header-content">
+            <div class="game-logo">
+                <a href="index.html" class="back-to-home">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <h1><i class="fas fa-gamepad"></i> Career Simulator Pro</h1>
+            </div>
+            
+            <div class="game-controls">
+                <button id="reset-game" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Chơi lại
+                </button>
+                <button id="pause-game" class="btn btn-secondary">
+                    <i class="fas fa-pause"></i> Tạm dừng
+                </button>
+                <button id="help-game" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Trợ giúp
+                </button>
+            </div>
+        </div>
+        
+        <!-- Current Career Info -->
+        <div class="current-career-info">
+            <div class="career-badge">
+                <i class="fas fa-pen-fancy"></i>
+                <div>
+                    <h3>Content Marketing</h3>
+                    <p>Mức độ: <span class="difficulty-tag easy">Dễ</span></p>
+                </div>
+            </div>
+            <div class="game-progress">
+                <span>Tiến độ</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-progress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="game-container">
+        <!-- Left Panel: Game Info & Stats -->
+        <aside class="game-sidebar">
+            <!-- Time Display -->
+            <div class="time-display">
+                <div class="time-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="time-info">
+                        <span class="time-label">Thời gian thực</span>
+                        <span id="current-time" class="time-value">9:00 AM</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <i class="fas fa-calendar"></i>
+                    <div class="day-info">
+                        <span class="day-label">Ngày làm việc</span>
+                        <span class="day-value">1/3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Stats -->
+            <div class="skills-panel">
+                <h3><i class="fas fa-chart-bar"></i> Kỹ năng</h3>
+                <div class="skill-meters">
+                    <div class="skill-meter">
+                        <div class="skill-header">
+                            <span class="skill-name">Sáng tạo</span>
+                            <span class="skill-value" id="creativity-score">0</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" id="creativity-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-meter">
+                        <div class="skill-header">
+                            <span class="skill-name">Phân tích</span>
+                            <span class="skill-value" id="analysis-score">0</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" id="analysis-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-meter">
+                        <div class="skill-header">
+                            <span class="skill-name">Giao tiếp</span>
+                            <span class="skill-value" id="audience-score">0</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" id="audience-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-meter">
+                        <div class="skill-header">
+                            <span class="skill-name">SEO</span>
+                            <span class="skill-value" id="seo-score">0</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" id="seo-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-meter">
+                        <div class="skill-header">
+                            <span class="skill-name">Chiến lược</span>
+                            <span class="skill-value" id="strategy-score">0</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" id="strategy-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance -->
+            <div class="performance-panel">
+                <h3><i class="fas fa-trophy"></i> Thành tích</h3>
+                <div class="performance-score">
+                    <div class="score-circle">
+                        <span id="total-score-value">0</span>
+                        <small>điểm</small>
+                    </div>
+                    <div class="performance-details">
+                        <div class="perf-detail">
+                            <span>Kịch bản</span>
+                            <span id="scenario-count">0/3</span>
+                        </div>
+                        <div class="perf-detail">
+                            <span>Đúng</span>
+                            <span id="correct-count">0</span>
+                        </div>
+                        <div class="perf-detail">
+                            <span>Thời gian</span>
+                            <span id="time-spent">0 phút</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="tips-panel">
+                <h3><i class="fas fa-lightbulb"></i> Mẹo chơi</h3>
+                <ul class="tips-list">
+                    <li>Đọc kỹ mô tả tình huống</li>
+                    <li>Phân tích tất cả lựa chọn</li>
+                    <li>Quản lý thời gian hiệu quả</li>
+                    <li>Học từ phản hồi</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Game Scenario -->
+            <div class="scenario-container">
+                <div class="scenario-header">
+                    <div class="scenario-meta">
+                        <span class="scenario-number" id="scenario-number">Kịch bản 1</span>
+                        <span class="scenario-time" id="scenario-time">9:00 AM</span>
+                    </div>
+                    <h2 id="scenario-title">Họp Lập Kế Hoạch Tuần</h2>
+                </div>
+                
+                <div class="scenario-content">
+                    <div id="scenario-description">
+                        <p>Chào mừng bạn đến với ngày đầu tiên làm Content Marketing Specialist! Sếp yêu cầu bạn lên kế hoạch content cho tuần tới với 3 bài blog chính.</p>
+                    </div>
+
+                    <!-- Choices Container -->
+                    <div class="choices-container" id="choices-container">
+                        <!-- Choices will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Task Container -->
+                    <div class="task-container" id="task-container" style="display: none;">
+                        <div class="task-header">
+                            <h3 id="task-title">Hoàn thành nhiệm vụ</h3>
+                            <div class="task-timer">
+                                <i class="fas fa-clock"></i>
+                                <span id="task-timer">02:00</span>
+                            </div>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-description" id="task-description">
+                                <!-- Task description will be here -->
+                            </div>
+                            <div id="task-content"></div>
+                        </div>
+                        <div class="task-controls">
+                            <button id="submit-task" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Hoàn thành
+                            </button>
+                            <button id="cancel-task" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Hủy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scenario Progress -->
+                    <div class="scenario-progress">
+                        <div class="progress-info">
+                            <span id="progress-text">Tiến độ: 1/3</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game History -->
+            <div class="history-panel">
+                <h3><i class="fas fa-history"></i> Lịch sử</h3>
+                <div class="history-list" id="history-list">
+                    <div class="history-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Bắt đầu ngày làm việc</span>
+                        <small>9:00 AM</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel: Achievements & Hints -->
+        <aside class="game-sidebar right-sidebar">
+            <!-- Achievements -->
+            <div class="achievements-panel">
+                <h3><i class="fas fa-award"></i> Thành tựu</h3>
+                <div class="achievements-grid">
+                    <div class="achievement locked">
+                        <i class="fas fa-star"></i>
+                        <span>Ngày đầu tiên</span>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-bolt"></i>
+                        <span>Hoàn thành nhanh</span>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-perfect"></i>
+                        <span>Điểm tuyệt đối</span>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-brain"></i>
+                        <span>Chiến lược gia</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Objectives -->
+            <div class="objectives-panel">
+                <h3><i class="fas fa-bullseye"></i> Mục tiêu hiện tại</h3>
+                <div class="objectives-list">
+                    <div class="objective">
+                        <input type="checkbox" id="obj1">
+                        <label for="obj1">Hoàn thành 3 kịch bản</label>
+                    </div>
+                    <div class="objective">
+                        <input type="checkbox" id="obj2">
+                        <label for="obj2">Đạt 70+ điểm</label>
+                    </div>
+                    <div class="objective">
+                        <input type="checkbox" id="obj3">
+                        <label for="obj3">Cải thiện 3 kỹ năng</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Hints -->
+            <div class="hints-panel">
+                <h3><i class="fas fa-comment-dots"></i> Gợi ý</h3>
+                <div class="hint-content" id="current-hint">
+                    <p>Hãy lắng nghe yêu cầu của sếp và phân tích tình huống kỹ trước khi quyết định!</p>
+                </div>
+                <button id="next-hint" class="btn btn-small">
+                    <i class="fas fa-forward"></i> Gợi ý tiếp
+                </button>
+            </div>
+
+            <!-- Game Stats -->
+            <div class="stats-summary">
+                <h3><i class="fas fa-chart-pie"></i> Thống kê</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span>Thời gian chơi</span>
+                        <strong>0:00</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Lựa chọn đúng</span>
+                        <strong>0</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Tỉ lệ hoàn thành</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Độ chính xác</span>
+                        <strong>0%</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content game-over-modal">
+            <div class="modal-header">
+                <i class="fas fa-trophy"></i>
+                <h3>Chúc mừng!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="final-score">
+                    <span class="score-label">Điểm cuối cùng</span>
+                    <span class="score-value" id="final-score-value">0</span>
+                </div>
+                <div class="performance-summary">
+                    <div class="perf-item">
+                        <span>Kịch bản đã hoàn thành</span>
+                        <strong id="final-scenarios">0/3</strong>
+                    </div>
+                    <div class="perf-item">
+                        <span>Thời gian</span>
+                        <strong id="final-time">0 phút</strong>
+                    </div>
+                    <div class="perf-item">
+                        <span>Kỹ năng cải thiện</span>
+                        <strong id="final-skills">0</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="play-again-btn" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> Chơi lại
+                </button>
+                <button id="next-career-btn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i> Nghề tiếp theo
+                </button>
+                <button id="back-home-btn" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Về trang chủ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-pause"></i>
+                <h3>Game tạm dừng</h3>
+            </div>
+            <div class="modal-body">
+                <p>Bạn muốn tiếp tục hay thoát game?</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="resume-game" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Tiếp tục
+                </button>
+                <button id="quit-game" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Thoát
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+<!-- THAY THẾ TOÀN BỘ PHẦN SCRIPTS CUỐI game.html VỚI -->
+<script src="game-loader.js"></script>
+
+<script>
+// Setup các controls cơ bản (không phụ thuộc vào game)
+document.addEventListener('DOMContentLoaded', function() {
+    // Nút back to home
+    const backBtn = document.getElementById('back-to-careers');
+    if (backBtn) {
+        backBtn.addEventListener('click', function() {
+            if (confirm('Quay lại trang chọn nghề? Tiến trình sẽ được lưu tự động.')) {
+                window.location.href = 'index.html';
+            }
+        });
+    }
+    
+    // Pause modal
+    const pauseModal = document.getElementById('pause-modal');
+    if (pauseModal) {
+        // Resume button
+        const resumeBtn = document.getElementById('resume-game');
+        if (resumeBtn) {
+            resumeBtn.addEventListener('click', function() {
+                pauseModal.style.display = 'none';
+            });
+        }
+        
+        // Quit button
+        const quitBtn = document.getElementById('quit-game');
+        if (quitBtn) {
+            quitBtn.addEventListener('click', function() {
+                if (confirm('Bạn có chắc muốn thoát game? Tiến trình sẽ được lưu tự động.')) {
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+        
+        // Close on outside click
+        pauseModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+    }
+    
+    // Help button
+    const helpBtn = document.getElementById('help-game');
+    if (helpBtn) {
+        helpBtn.addEventListener('click', function() {
+            alert('Chào mừng đến với Career Simulator Pro!\n\nMục tiêu: Hoàn thành các kịch bản để tích lũy điểm và mở khóa nghề mới.\n\nMỗi lựa chọn ảnh hưởng đến điểm kỹ năng và kết quả cuối cùng.');
+        });
+    }
+});
+</script>
+</body>
+</html>

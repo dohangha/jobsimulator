@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả - Career Simulator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="results.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="results-page">
+    <!-- Confetti Background -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <div class="results-container">
+        <!-- Header -->
+        <div class="results-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Trang chủ
+            </a>
+            <h1><i class="fas fa-trophy"></i> Kết Quả Của Bạn</h1>
+        </div>
+
+        <!-- Main Result Card -->
+        <div class="main-result-card">
+            <div class="result-hero">
+                <div class="career-badge-large">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h2>Content Marketing</h2>
+                    <span class="career-level">Cấp độ: Chuyên gia</span>
+                </div>
+                
+                <div class="final-score-display">
+                    <div class="score-circle-large">
+                        <span id="final-score">0</span>
+                        <small>ĐIỂM</small>
+                    </div>
+                    <p id="score-message" class="score-message">Đang tính toán...</p>
+                </div>
+            </div>
+            
+            <div class="performance-breakdown">
+                <div class="performance-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <span>Hoàn thành</span>
+                        <strong id="completion-rate">0%</strong>
+                    </div>
+                </div>
+                <div class="performance-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span>Thời gian</span>
+                        <strong id="time-taken">0 phút</strong>
+                    </div>
+                </div>
+                <div class="performance-item">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <span>Độ chính xác</span>
+                        <strong id="accuracy">0%</strong>
+                    </div>
+                </div>
+                <div class="performance-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <span>Kỹ năng cải thiện</span>
+                        <strong id="skills-improved">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid">
+            <!-- Skills Analysis -->
+            <div class="result-section skills-section">
+                <h3><i class="fas fa-chart-bar"></i> Phân tích kỹ năng</h3>
+                <div class="skills-chart" id="skills-chart">
+                    <!-- Skills will be populated by JavaScript -->
+                </div>
+                <div class="skill-summary">
+                    <h4>Kỹ năng mạnh nhất:</h4>
+                    <p id="strongest-skill">Đang phân tích...</p>
+                    <h4>Cần cải thiện:</h4>
+                    <p id="weakest-skill">Đang phân tích...</p>
+                </div>
+            </div>
+
+            <!-- Career Profile -->
+            <div class="result-section profile-section">
+                <h3><i class="fas fa-user-tie"></i> Profile nghề nghiệp</h3>
+                <div class="profile-card" id="career-profile">
+                    <div class="profile-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h4 id="profile-title">The Creative Storyteller</h4>
+                        <p id="profile-description">Đang phân tích profile của bạn...</p>
+                        <div class="profile-match">
+                            <span>Độ phù hợp nghề:</span>
+                            <div class="match-bar">
+                                <div class="match-fill" id="match-fill"></div>
+                            </div>
+                            <span id="match-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="career-recommendations">
+                    <h4><i class="fas fa-lightbulb"></i> Nghề tiếp theo nên thử</h4>
+                    <div class="next-careers">
+                        <div class="next-career">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Marketing Executive</span>
+                            <small>Điểm yêu cầu: 70</small>
+                        </div>
+                        <div class="next-career">
+                            <i class="fas fa-globe"></i>
+                            <span>Digital Marketing</span>
+                            <small>Điểm yêu cầu: 75</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis -->
+            <div class="result-section analysis-section">
+                <h3><i class="fas fa-search"></i> Phân tích chi tiết</h3>
+                <div class="scenario-analysis">
+                    <h4>Hiệu suất theo kịch bản:</h4>
+                    <div id="scenario-analysis">
+                        <!-- Scenario analysis will be populated -->
+                    </div>
+                </div>
+                <div class="decision-pattern">
+                    <h4>Mẫu quyết định:</h4>
+                    <p id="decision-pattern">Đang phân tích mẫu quyết định của bạn...</p>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="result-section achievements-section">
+                <h3><i class="fas fa-award"></i> Thành tựu đạt được</h3>
+                <div class="achievements-earned">
+                    <div class="achievement-earned">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <strong>Ngày đầu tiên</strong>
+                            <small>Hoàn thành nghề đầu tiên</small>
+                        </div>
+                    </div>
+                    <div class="achievement-earned" id="high-score-achievement">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <strong>Điểm cao</strong>
+                            <small>Đạt trên 70 điểm</small>
+                        </div>
+                    </div>
+                    <div class="achievement-earned" id="quick-learner-achievement">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <strong>Học nhanh</strong>
+                            <small>Hoàn thành trong 30 phút</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Path Impact -->
+        <div class="career-path-impact">
+            <h3><i class="fas fa-road"></i> Ảnh hưởng đến lộ trình sự nghiệp</h3>
+            <div class="path-visualization">
+                <div class="path-node completed">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>Content Marketing</span>
+                    <small>Đã hoàn thành</small>
+                </div>
+                <div class="path-connector unlocked">
+                    <i class="fas fa-unlock"></i>
+                    <span>Đã mở khóa!</span>
+                </div>
+                <div class="path-node available">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Marketing Executive</span>
+                    <small>Sẵn sàng thử thách</small>
+                </div>
+                <div class="path-connector">
+                    <span>Tiếp tục phát triển</span>
+                </div>
+                <div class="path-node future">
+                    <i class="fas fa-crown"></i>
+                    <span>Content Leader</span>
+                    <small>Đang chờ bạn</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="play-again" class="btn btn-primary btn-large">
+                <i class="fas fa-redo"></i> Chơi lại từ đầu
+            </button>
+            <button id="try-another-career" class="btn btn-secondary btn-large">
+                <i class="fas fa-briefcase"></i> Thử nghề khác
+            </button>
+            <button id="share-results" class="btn btn-secondary btn-large">
+                <i class="fas fa-share-alt"></i> Chia sẻ kết quả
+            </button>
+        </div>
+
+        <!-- Detailed Feedback -->
+        <div class="detailed-feedback">
+            <h3><i class="fas fa-comment-dots"></i> Nhận xét chi tiết</h3>
+            <div class="feedback-content">
+                <div class="strengths">
+                    <h4><i class="fas fa-thumbs-up"></i> Điểm mạnh</h4>
+                    <ul id="strengths-list">
+                        <!-- Strengths will be populated -->
+                    </ul>
+                </div>
+                <div class="improvements">
+                    <h4><i class="fas fa-bullseye"></i> Cần cải thiện</h4>
+                    <ul id="improvements-list">
+                        <!-- Improvements will be populated -->
+                    </ul>
+                </div>
+                <div class="recommendations">
+                    <h4><i class="fas fa-rocket"></i> Đề xuất phát triển</h4>
+                    <ul id="recommendations-list">
+                        <!-- Recommendations will be populated -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="results-footer">
+            <p>🎉 Chúc mừng bạn đã hoàn thành thử thách đầu tiên!</p>
+            <p>Tiếp tục khám phá và phát triển sự nghiệp của bạn với Career Simulator Pro!</p>
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-play"></i> Tiếp tục hành trình
+            </a>
+        </footer>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-share-alt"></i>
+                <h3>Chia sẻ kết quả</h3>
+            </div>
+            <div class="modal-body">
+                <p>Chia sẻ thành tích của bạn với bạn bè và cộng đồng!</p>
+                <div class="share-options">
+                    <button class="share-option facebook">
+                        <i class="fab fa-facebook"></i>
+                        Facebook
+                    </button>
+                    <button class="share-option twitter">
+                        <i class="fab fa-twitter"></i>
+                        Twitter
+                    </button>
+                    <button class="share-option linkedin">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </button>
+                    <button class="share-option copy-link">
+                        <i class="fas fa-link"></i>
+                        Sao chép link
+                    </button>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="close-share" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="results.js"></script>
+    <script src="confetti.js"></script>
+    
+    <script>
+        // Initialize confetti
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start confetti animation
+            setTimeout(() => {
+                startConfetti();
+            }, 500);
+            
+            // Stop confetti after 5 seconds
+            setTimeout(() => {
+                stopConfetti();
+            }, 5000);
+            
+            // Action buttons
+            document.getElementById('play-again').addEventListener('click', function() {
+                // Clear game progress
+                localStorage.removeItem('gameProgress');
+                localStorage.removeItem('latestGameResult');
+                // Redirect to game
+                window.location.href = 'game.html';
+            });
+            
+            document.getElementById('try-another-career').addEventListener('click', function() {
+                window.location.href = 'index.html';
+            });
+            
+            document.getElementById('share-results').addEventListener('click', function() {
+                document.getElementById('share-modal').style.display = 'flex';
+            });
+            
+            document.getElementById('close-share').addEventListener('click', function() {
+                document.getElementById('share-modal').style.display = 'none';
+            });
+            
+            // Close modal on outside click
+            document.getElementById('share-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // Share options
+            document.querySelectorAll('.share-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const platform = this.classList.contains('facebook') ? 'Facebook' :
+                                   this.classList.contains('twitter') ? 'Twitter' :
+                                   this.classList.contains('linkedin') ? 'LinkedIn' : 'Link';
+                    
+                    if (platform === 'Link') {
+                        navigator.clipboard.writeText(window.location.href);
+                        alert('✅ Đã sao chép link vào clipboard!');
+                    } else {
+                        alert(`Chia sẻ lên ${platform} (chức năng đang phát triển)`);
+                    }
+                    
+                    document.getElementById('share-modal').style.display = 'none';
+                });
+            });
+            
+            // Display results
+            if (typeof displayResults === 'function') {
+                displayResults();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Simulator Pro - Trải nghiệm nghề nghiệp thực tế</title>
+    <meta name="description" content="Trải nghiệm một ngày làm việc của các ngành nghề: Marketing, HR, Design, Business Analysis, và nhiều hơn thế!">
+    <meta name="keywords" content="career simulator, game nghề nghiệp, trải nghiệm công việc, marketing, hr, ui ux">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Quick Stats Floating -->
+    <div class="quick-stats">
+        <div class="quick-stat">
+            <i class="fas fa-unlock"></i>
+            <span id="quick-unlocked">1</span>
+        </div>
+        <div class="quick-stat">
+            <i class="fas fa-trophy"></i>
+            <span id="quick-completed">0</span>
+        </div>
+        <div class="quick-stat">
+            <i class="fas fa-star"></i>
+            <span id="quick-total">13</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Animated Header -->
+        <div class="header animate__animated animate__fadeInDown">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <h1>Career Simulator Pro</h1>
+                </div>
+                <p class="tagline">Trải nghiệm một ngày làm việc thực tế của 13+ ngành nghề</p>
+                
+                <!-- Animated Stats -->
+                <div class="animated-stats">
+                    <div class="stat-bubble" data-count="13">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Nghề</span>
+                    </div>
+                    <div class="stat-bubble" data-count="0">
+                        <i class="fas fa-users"></i>
+                        <span>Người chơi</span>
+                    </div>
+                    <div class="stat-bubble" data-count="156">
+                        <i class="fas fa-clock"></i>
+                        <span>Giờ chơi</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Trang chủ</a></li>
+                    <li><a href="#careers"><i class="fas fa-briefcase"></i> Tất cả nghề</a></li>
+                    <li><a href="#how-to-play"><i class="fas fa-gamepad"></i> Hướng dẫn</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> Giới thiệu</a></li>
+                    <li class="nav-highlight">
+                        <a href="game.html" class="play-now-btn">
+                            <i class="fas fa-play"></i> Chơi ngay
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-section animate__animated animate__fadeIn">
+            <div class="hero-content">
+                <h2>Khám phá sự nghiệp mơ ước của bạn!</h2>
+                <p>Trải nghiệm công việc thực tế qua các tình huống mô phỏng. Từ Content Marketing đến CEO - mọi nghề nghiệp đều có thể thử sức!</p>
+                <div class="hero-buttons">
+                    <a href="#careers" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Bắt đầu ngay
+                    </a>
+                    <a href="#how-to-play" class="btn btn-secondary btn-large">
+                        <i class="fas fa-question-circle"></i> Hướng dẫn
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-icons">
+                    <i class="fas fa-pen-fancy" style="color: #4F46E5;"></i>
+                    <i class="fas fa-chart-line" style="color: #7C3AED;"></i>
+                    <i class="fas fa-users" style="color: #EC4899;"></i>
+                    <i class="fas fa-palette" style="color: #F59E0B;"></i>
+                    <i class="fas fa-crown" style="color: #8B5CF6;"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Stats -->
+        <div class="stats-bar animate__animated animate__fadeInUp">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-unlock"></i>
+                </div>
+                <span class="stat-value" id="unlocked-count">1</span>
+                <span class="stat-label">Nghề đã mở</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <span class="stat-value" id="total-careers">13</span>
+                <span class="stat-label">Tổng số nghề</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <span class="stat-value" id="completed-count">0</span>
+                <span class="stat-label">Đã hoàn thành</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="stat-value" id="avg-score">0%</span>
+                <span class="stat-label">Điểm trung bình</span>
+            </div>
+        </div>
+
+        <!-- How to Play Section -->
+        <section id="how-to-play" class="guide-section">
+            <h2 class="section-title">
+                <i class="fas fa-gamepad"></i> Cách chơi
+            </h2>
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <h3>Chọn nghề nghiệp</h3>
+                    <p>Chọn một nghề từ danh sách 13+ ngành nghề khác nhau</p>
+                    <i class="fas fa-mouse-pointer step-icon"></i>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <h3>Hoàn thành thử thách</h3>
+                    <p>Giải quyết các tình huống công việc thực tế trong game</p>
+                    <i class="fas fa-tasks step-icon"></i>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <h3>Kiếm điểm và mở khóa</h3>
+                    <p>Đạt điểm cao để mở khóa các nghề nghiệp cao cấp hơn</p>
+                    <i class="fas fa-trophy step-icon"></i>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">4</div>
+                    <h3>Xây dựng sự nghiệp</h3>
+                    <p>Phát triển từ vị trí cơ bản đến các vị trí lãnh đạo</p>
+                    <i class="fas fa-chart-line step-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Categories -->
+        <div class="categories-section">
+            <h2 class="section-title">
+                <i class="fas fa-layer-group"></i> Danh mục nghề nghiệp
+            </h2>
+            <div class="categories-grid">
+                <div class="category-card marketing">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Marketing</h3>
+                    <p>4 nghề</p>
+                </div>
+                <div class="category-card design">
+                    <i class="fas fa-palette"></i>
+                    <h3>Design</h3>
+                    <p>2 nghề</p>
+                </div>
+                <div class="category-card hr">
+                    <i class="fas fa-users"></i>
+                    <h3>Nhân sự</h3>
+                    <p>2 nghề</p>
+                </div>
+                <div class="category-card business">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Kinh doanh</h3>
+                    <p>3 nghề</p>
+                </div>
+                <div class="category-card leadership">
+                    <i class="fas fa-crown"></i>
+                    <h3>Lãnh đạo</h3>
+                    <p>2 nghề</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Careers Grid -->
+        <section id="careers" class="careers-section">
+            <h2 class="section-title">
+                <i class="fas fa-briefcase"></i> Tất cả nghề nghiệp
+            </h2>
+            
+            <!-- Search and Filters -->
+            <div class="filters-container">
+                <div class="filters-header">
+                    <h3><i class="fas fa-filter"></i> Lọc nghề nghiệp</h3>
+                    <span class="active-filters">0 bộ lọc đang hoạt động</span>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-layer-group"></i> Tất cả
+                    </button>
+                    <button class="filter-btn" data-filter="unlocked">
+                        <i class="fas fa-unlock"></i> Đã mở
+                    </button>
+                    <button class="filter-btn" data-filter="locked">
+                        <i class="fas fa-lock"></i> Chưa mở
+                    </button>
+                    <button class="filter-btn" data-filter="easy">
+                        <i class="fas fa-star"></i> Dễ
+                    </button>
+                    <button class="filter-btn" data-filter="medium">
+                        <i class="fas fa-star-half-alt"></i> Trung bình
+                    </button>
+                    <button class="filter-btn" data-filter="hard">
+                        <i class="fas fa-star"></i> Khó
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i> Đã hoàn thành
+                    </button>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="career-search" placeholder="Tìm kiếm nghề nghiệp...">
+                </div>
+            </div>
+
+            <!-- Careers Grid -->
+            <div class="careers-grid" id="careers-grid">
+                <!-- Career cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="no-results" class="no-results" style="display: none;">
+                <i class="fas fa-search fa-3x"></i>
+                <h3>Không tìm thấy nghề nghiệp phù hợp</h3>
+                <p>Hãy thử tìm kiếm với từ khóa khác hoặc thay đổi bộ lọc</p>
+            </div>
+        </section>
+
+        <!-- Career Path Visualization -->
+        <section class="career-path-section">
+            <h2 class="section-title">
+                <i class="fas fa-road"></i> Lộ trình sự nghiệp
+            </h2>
+            <div class="career-path">
+                <div class="path-level">
+                    <h3>Cơ bản</h3>
+                    <div class="path-cards">
+                        <div class="path-card" data-career="content-marketing">
+                            <i class="fas fa-pen-fancy"></i>
+                            <span>Content Marketing</span>
+                        </div>
+                        <div class="path-card" data-career="hr-specialist">
+                            <i class="fas fa-users"></i>
+                            <span>HR Specialist</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="path-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="path-level">
+                    <h3>Trung cấp</h3>
+                    <div class="path-cards">
+                        <div class="path-card" data-career="marketing-executive">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Marketing Executive</span>
+                        </div>
+                        <div class="path-card" data-career="digital-marketing">
+                            <i class="fas fa-globe"></i>
+                            <span>Digital Marketing</span>
+                        </div>
+                        <div class="path-card" data-career="ui-ux-designer">
+                            <i class="fas fa-palette"></i>
+                            <span>UI/UX Designer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="path-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="path-level">
+                    <h3>Chuyên gia</h3>
+                    <div class="path-cards">
+                        <div class="path-card" data-career="business-analyst">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Business Analyst</span>
+                        </div>
+                        <div class="path-card" data-career="content-leader">
+                            <i class="fas fa-crown"></i>
+                            <span>Content Leader</span>
+                        </div>
+                        <div class="path-card" data-career="ux-ui-leader">
+                            <i class="fas fa-layer-group"></i>
+                            <span>UX/UI Leader</span>
+                        </div>
+                        <div class="path-card" data-career="growth-hacker">
+                            <i class="fas fa-rocket"></i>
+                            <span>Growth Hacker</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="path-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="path-level">
+                    <h3>Lãnh đạo</h3>
+                    <div class="path-cards">
+                        <div class="path-card" data-career="marketing-manager">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Marketing Manager</span>
+                        </div>
+                        <div class="path-card" data-career="hr-manager">
+                            <i class="fas fa-user-tie"></i>
+                            <span>HR Manager</span>
+                        </div>
+                        <div class="path-card" data-career="product-manager">
+                            <i class="fas fa-box-open"></i>
+                            <span>Product Manager</span>
+                        </div>
+                        <div class="path-card" data-career="ceo">
+                            <i class="fas fa-chess-king"></i>
+                            <span>CEO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i> Về Career Simulator Pro
+            </h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Trải nghiệm công việc thực tế nhất</h3>
+                    <p>Career Simulator Pro là nền tảng mô phỏng nghề nghiệp đầu tiên tại Việt Nam, mang đến cho bạn cơ hội trải nghiệm các công việc thực tế trong môi trường an toàn và thú vị.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>13+ nghề nghiệp đa dạng</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tình huống công việc thực tế</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Lộ trình phát triển rõ ràng</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Phản hồi chi tiết sau mỗi bài tập</span>
+                        </div>
+                    </div>
+                    
+                    <p class="cta-text">Bắt đầu hành trình khám phá sự nghiệp của bạn ngay hôm nay!</p>
+                    
+                    <div class="about-buttons">
+                        <a href="#careers" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Bắt đầu chơi
+                        </a>
+                        <a href="#" class="btn btn-secondary">
+                            <i class="fas fa-share-alt"></i> Chia sẻ
+                        </a>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h4>13+</h4>
+                        <p>Nghề nghiệp</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>50+</h4>
+                        <p>Tình huống</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>100%</h4>
+                        <p>Miễn phí</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>24/7</h4>
+                        <p>Có sẵn</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-briefcase"></i> Career Simulator Pro</h3>
+                    <p>Nền tảng mô phỏng nghề nghiệp hàng đầu</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#careers"><i class="fas fa-chevron-right"></i> Tất cả nghề</a></li>
+                        <li><a href="#how-to-play"><i class="fas fa-chevron-right"></i> Hướng dẫn</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> Giới thiệu</a></li>
+                        <li><a href="game.html"><i class="fas fa-chevron-right"></i> Bắt đầu chơi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Hỗ trợ</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Liên hệ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Điều khoản</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Chính sách</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Cập nhật</h3>
+                    <p>Đăng ký để nhận thông báo về nghề mới:</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Email của bạn">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Career Simulator Pro. Tất cả các quyền được bảo lưu.</p>
+                <p>Made with <i class="fas fa-heart" style="color: #EF4444;"></i> for career explorers</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Locked Career Modal -->
+    <div id="locked-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-lock"></i>
+                <h3 id="modal-title">Nghề Chưa Mở Khóa</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">Bạn cần hoàn thành nghề trước để mở khóa nghề này.</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="play-unlocked" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Chơi nghề đã mở
+                </button>
+                <button id="close-modal" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>Career Simulator Pro</h3>
+            <p>Đang tải trải nghiệm tuyệt vời...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="career-selection.js"></script>
+    
+    <script>
+        // Particle Background
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize particles
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#4F46E5" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#7C3AED",
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "repulse" },
+                            onclick: { enable: true, mode: "push" }
+                        }
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Back to top button
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Animated stats counting
+            const statBubbles = document.querySelectorAll('.stat-bubble[data-count]');
+            statBubbles.forEach(bubble => {
+                const target = parseInt(bubble.getAttribute('data-count'));
+                const increment = Math.ceil(target / 100);
+                let current = 0;
+                
+                const updateCount = () => {
+                    if (current < target) {
+                        current += increment;
+                        if (current > target) current = target;
+                        bubble.querySelector('h4')?.textContent = current + '+';
+                        setTimeout(updateCount, 20);
+                    }
+                };
+                
+                // Start counting when in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCount();
+                        observer.unobserve(bubble);
+                    }
+                });
+                
+                observer.observe(bubble);
+            });
+
+            // Career path interaction
+            document.querySelectorAll('.path-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const careerId = this.dataset.career;
+                    const careerCard = document.querySelector(`.career-card[data-career-id="${careerId}"]`);
+                    
+                    if (careerCard) {
+                        careerCard.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                        
+                        // Highlight effect
+                        careerCard.style.boxShadow = '0 0 0 3px #4F46E5';
+                        setTimeout(() => {
+                            careerCard.style.boxShadow = '';
+                        }, 2000);
+                    }
+                });
+            });
+
+            // Newsletter form
+            const newsletterForm = document.querySelector('.newsletter');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    if (email) {
+                        alert('Cảm ơn bạn đã đăng ký nhận tin!');
+                        this.querySelector('input[type="email"]').value = '';
+                    }
+                });
+            }
+
+            // Social share buttons
+            document.querySelectorAll('.btn-secondary[href="#"]').forEach(btn => {
+                if (btn.textContent.includes('Chia sẻ')) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (navigator.share) {
+                            navigator.share({
+                                title: 'Career Simulator Pro',
+                                text: 'Khám phá nghề nghiệp mơ ước qua game mô phỏng thực tế!',
+                                url: window.location.href
+                            });
+                        } else {
+                            alert('Chia sẻ link: ' + window.location.href);
+                        }
+                    });
+                }
+            });
+
+            // Quick stats update
+            function updateQuickStats() {
+                const unlocked = careers.filter(c => c.unlocked).length;
+                const completed = careers.filter(c => c.score > 0).length;
+                
+                document.getElementById('quick-unlocked').textContent = unlocked;
+                document.getElementById('quick-completed').textContent = completed;
+            }
+
+            // Update quick stats when careers load
+            setTimeout(updateQuickStats, 1000);
+
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                }, 300);
+            }, 1500);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Space to play
+            if (e.code === 'Space' && !e.target.matches('input, textarea')) {
+                e.preventDefault();
+                const unlockedCareer = careers.find(c => c.unlocked);
+                if (unlockedCareer) {
+                    startCareer(unlockedCareer.id);
+                }
+            }
+            
+            // Escape to close modal
+            if (e.code === 'Escape') {
+                const modal = document.getElementById('locked-modal');
+                if (modal.style.display === 'flex') {
+                    modal.classList.remove('show');
+                    setTimeout(() => modal.style.display = 'none', 300);
+                }
+            }
+        });
+    </script>
+    <!-- Thêm vào cuối file index.html, trước thẻ </body> -->
+<script>
+// Xử lý loading screen
+window.addEventListener('DOMContentLoaded', function() {
+    const loadingScreen = document.getElementById('loading-screen');
+    
+    // Nếu có loading screen, ẩn nó sau khi trang đã tải xong
+    if (loadingScreen) {
+        // Đợi 1 giây để hiệu ứng loading chạy
+        setTimeout(() => {
+            loadingScreen.style.opacity = '0';
+            loadingScreen.style.transition = 'opacity 0.5s ease';
+            
+            // Xóa sau khi fade out
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                
+                // Khởi tạo các hiệu ứng sau khi loading
+                initAnimations();
+            }, 500);
+        }, 1000);
+    }
+});
+
+// Hàm khởi tạo animations
+function initAnimations() {
+    // Animate stats
+    animateStats();
+    
+    // Animate career cards
+    setTimeout(() => {
+        const cards = document.querySelectorAll('.career-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('animate__animated', 'animate__fadeInUp');
+        });
+    }, 300);
+}
+
+// Animate stats counting
+function animateStats() {
+    const statValues = document.querySelectorAll('.stat-value');
+    
+    statValues.forEach(stat => {
+        const finalValue = parseInt(stat.textContent);
+        const suffix = stat.textContent.includes('%') ? '%' : '';
+        let current = 0;
+        const increment = finalValue / 50;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= finalValue) {
+                current = finalValue;
+                clearInterval(timer);
+            }
+            stat.textContent = Math.round(current) + suffix;
+        }, 20);
+    });
+}
+
+// Thêm event listener cho các filter buttons
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Apply filter
+            const filter = this.dataset.filter;
+            applyCareerFilter(filter);
+        });
+    });
+    
+    // Search functionality
+    const searchInput = document.getElementById('career-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            applyCareerFilter('search', this.value);
+        });
+    }
+    
+    // Apply initial filter
+    applyCareerFilter('all');
+});
+
+// Filter careers
+function applyCareerFilter(filterType, searchTerm = '') {
+    const cards = document.querySelectorAll('.career-card');
+    let visibleCount = 0;
+    
+    cards.forEach(card => {
+        const isLocked = card.classList.contains('locked');
+        const isCompleted = card.querySelector('.progress-fill')?.style.width !== '0%';
+        const difficulty = card.dataset.difficulty;
+        const title = card.querySelector('.career-title')?.textContent.toLowerCase() || '';
+        const description = card.querySelector('.career-description')?.textContent.toLowerCase() || '';
+        
+        let show = true;
+        
+        switch(filterType) {
+            case 'all':
+                show = true;
+                break;
+            case 'unlocked':
+                show = !isLocked;
+                break;
+            case 'locked':
+                show = isLocked;
+                break;
+            case 'easy':
+                show = difficulty === 'dễ';
+                break;
+            case 'medium':
+                show = difficulty === 'trung bình';
+                break;
+            case 'hard':
+                show = difficulty.includes('khó');
+                break;
+            case 'completed':
+                show = isCompleted;
+                break;
+            case 'search':
+                if (searchTerm) {
+                    const searchLower = searchTerm.toLowerCase();
+                    show = title.includes(searchLower) || description.includes(searchLower);
+                }
+                break;
+        }
+        
+        if (show) {
+            card.style.display = 'block';
+            card.classList.add('animate__animated', 'animate__fadeIn');
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Show/hide no results message
+    const noResults = document.getElementById('no-results');
+    if (noResults) {
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+    
+    // Update active filters count
+    updateActiveFiltersCount();
+}
+
+function updateActiveFiltersCount() {
+    const activeButtons = document.querySelectorAll('.filter-btn.active:not([data-filter="all"])').length;
+    const searchValue = document.getElementById('career-search')?.value;
+    const activeCount = activeButtons + (searchValue ? 1 : 0);
+    
+    const countElement = document.querySelector('.active-filters');
+    if (countElement) {
+        countElement.textContent = `${activeCount} bộ lọc đang hoạt động`;
+    }
+}
+</script>
+</body>
+</html>
